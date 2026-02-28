@@ -142,9 +142,9 @@ export default function UltimateGenerator() {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
                 <LayoutGrid size={18} className="text-white" />
               </div>
-              <h1 className="text-xl font-extrabold tracking-tight text-zinc-900">WebSekre Gen</h1>
+              <h1 className="text-xl font-extrabold tracking-tight text-zinc-900">GenerateNomorSuratEM26</h1>
             </div>
-            <p className="text-[13px] text-zinc-500 font-medium tracking-tight">Sistem Penomoran Surat Otomatis</p>
+            <p className="text-[13px] text-zinc-500 font-medium tracking-tight">Sistem Penomoran Surat Otomatis Emailkomp (BETA TEST)</p>
           </div>
 
           <div className="flex-1 overflow-y-auto px-8 py-6 space-y-6 custom-scrollbar">
