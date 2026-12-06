@@ -221,7 +221,7 @@ export function LetterForm({
             htmlFor="field-bidang"
             className="block text-xs font-bold text-slate-700"
           >
-            Bidang / Pengurus
+            Bidang Yang Memiliki Acara
           </label>
           <select
             id="field-bidang"
