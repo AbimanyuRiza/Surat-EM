@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-navy-950: #0f1d34;
+  --color-navy-900: #1b3156;
+  --color-navy-800: #243f6e;
+  --color-navy-700: #2f5087;
+  --color-accent: #3b5bdb;
+  --color-border-subtle: #e2e8f0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Tactile elevation & physical micro-3D surfaces */
+.surface-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -12px rgba(27, 49, 86, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.surface-elevated {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 16px 36px -14px rgba(27, 49, 86, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Subtle tactile bevel for primary institutional buttons */
+.btn-tactile-navy {
+  background: linear-gradient(180deg, #274578 0%, #1b3156 100%);
+  border: 1px solid #142542;
+  box-shadow:
+    0 1px 2px rgba(15, 29, 52, 0.25),
+    0 6px 14px -4px rgba(27, 49, 86, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.btn-tactile-navy:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2d4e87 0%, #1f3964 100%);
+  box-shadow:
+    0 2px 4px rgba(15, 29, 52, 0.28),
+    0 10px 20px -6px rgba(27, 49, 86, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.btn-tactile-navy:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 1px rgba(15, 29, 52, 0.3),
+    inset 0 2px 4px rgba(15, 29, 52, 0.22);
+}
+
+.btn-tactile-navy:disabled {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  box-shadow: none;
+}
+
+/* Subtle tactile secondary surface button */
+.btn-tactile-subtle {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-tactile-subtle:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+.btn-tactile-subtle:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle architectural dot grid for live preview stage */
+.preview-stage-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Clean custom scrollbars */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-enter {
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-toast-enter {
+    animation: none;
+  }
+
+  .btn-tactile-navy,
+  .btn-tactile-subtle {
+    transition: none;
+  }
+
+  .btn-tactile-navy:active:not(:disabled),
+  .btn-tactile-subtle:active:not(:disabled) {
+    transform: none;
+  }
 }
